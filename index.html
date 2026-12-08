@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>守護海洋 Go! Go! Go! 3D</title>
+  <script type="module" crossorigin src="./assets-bundle/index-Dqmi54X3.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets-bundle/index-BqqNYF8q.css">
+</head>
+<body>
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- Loading Overlay -->
+  <div id="loadingOverlay" class="overlay">
+    <div class="loading-card">
+      <div class="brand-badge">3D 專業版</div>
+      <h1>守護海洋 Go! Go! Go!</h1>
+      <p id="loadingStatus">正在載入 3D 角色模型與題庫...</p>
+      <div class="progress-track">
+        <div id="loadingBar" class="progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Start Screen Overlay (floats over live 3D board) -->
+  <div id="startOverlay" class="overlay hidden">
+    <div class="start-panel">
+      <div class="brand-badge">🌊 3D 海洋保育大富翁</div>
+      <h1 class="start-title">守護海洋 Go! Go! Go!</h1>
+      <p class="start-subtitle">選擇參加組數，操控你的 3D 專屬角色一起挑戰海洋知識題！</p>
+
+      <div class="group-selector">
+        <span class="section-label">1. 選擇參加組數（可按鍵盤 1 - 5）</span>
+        <div id="groupButtons" class="group-buttons">
+          <button class="group-btn" data-groups="1">1 組</button>
+          <button class="group-btn" data-groups="2">2 組</button>
+          <button class="group-btn" data-groups="3">3 組</button>
+          <button class="group-btn active" data-groups="4">4 組</button>
+          <button class="group-btn" data-groups="5">5 組</button>
+        </div>
+      </div>
+
+      <div class="roster-section">
+        <span class="section-label">2. 點選組別，再點選下方角色自選代表（已選角色可互換）</span>
+        <div id="groupSlots" class="group-slots"></div>
+        <div id="rosterGrid" class="roster-grid"></div>
+      </div>
+
+      <div class="start-actions">
+        <button id="startGameBtn" class="btn-primary">🚀 開始 3D 冒險</button>
+        <button id="startFullscreenBtn" class="btn-secondary">⛶ 全螢幕模式</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- In-Game HUD -->
+  <div id="hud" class="hud hidden">
+    <!-- Top Bar -->
+    <div class="hud-top">
+      <div class="hud-brand">
+        <span class="hud-logo">🌊 守護海洋 Go! Go! Go! <strong>3D</strong></span>
+        <button id="rulesBtn" class="icon-pill" title="遊戲規則">📖 規則</button>
+      </div>
+
+      <div class="hud-controls">
+        <div class="cam-group">
+          <button class="cam-btn active" data-cam="overview">🗺️ 全景</button>
+          <button class="cam-btn" data-cam="follow">🎥 跟隨</button>
+          <button class="cam-btn" data-cam="top">⬇️ 俯視</button>
+        </div>
+        <button id="muteBtn" class="icon-pill" title="音效開關">🔊</button>
+        <button id="fullscreenBtn" class="icon-pill" title="全螢幕">⛶</button>
+        <button id="homeBtn" class="icon-pill" title="返回主選單">🏠</button>
+      </div>
+    </div>
+
+    <!-- Player Scoreboard (Left) -->
+    <div id="scoreboard" class="scoreboard"></div>
+
+    <!-- Live Board Minimap (Top-Right) -->
+    <div class="minimap-card">
+      <div class="minimap-title">🗺️ 棋盤即時位置</div>
+      <canvas id="minimapCanvas" width="192" height="192"></canvas>
+    </div>
+
+    <!-- Event Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- Bottom Turn & Roll Bar -->
+    <div class="hud-bottom">
+      <div class="turn-card">
+        <div class="turn-info">
+          <span id="turnColorDot" class="turn-dot"></span>
+          <div>
+            <div class="turn-label">目前輪到</div>
+            <div id="turnPlayerName" class="turn-name">第 1 組 · 小瑩</div>
+          </div>
+        </div>
+        <button id="rollBtn" class="roll-btn">
+          <span class="roll-icon">🎲</span>
+          <span>擲骰子</span>
+        </button>
+        <div class="shortcut-hint">快捷鍵：Space / PageDown</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Question & Result Modal -->
+  <div id="questionModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <div id="questionBadge" class="question-badge normal">🌊 海洋知識題 · 答對 +2 步 / 答錯 -2 步</div>
+
+      <div id="questionImageWrap" class="question-img-wrap">
+        <img id="questionImage" src="" alt="海洋問題" />
+      </div>
+
+      <div id="resultWrap" class="result-wrap hidden">
+        <img id="resultImage" src="" alt="答題結果" />
+        <div id="resultDelta" class="result-delta"></div>
+      </div>
+
+      <div id="answerButtons" class="answer-buttons">
+        <button id="yesBtn" class="ans-btn yes">✓ 是 Yes <small>(PageUp / Y)</small></button>
+        <button id="noBtn" class="ans-btn no">✗ 否 No <small>(PageDown / N)</small></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rules Modal -->
+  <div id="rulesModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card rules-card">
+      <h2>📖 守護海洋 3D 遊戲規則</h2>
+      <ul class="rules-list">
+        <li><strong>🎲 擲骰前進：</strong>輪流按「擲骰子」（或鍵盤 <code>Space</code> / <code>PageDown</code>），角色會沿 36 格海島棋盤前進。</li>
+        <li><strong>🌊 普通知識題（第 2, 5, 8, 11... 格）：</strong>判斷圖片內容是否正確，答對 <strong>前進 2 步</strong>，答錯 <strong>後退 2 步</strong>。</li>
+        <li><strong>⭐ 超級挑戰題（第 9, 18, 27 格 · 金色水晶）：</strong>答對 <strong>前進 4 步</strong>，答錯 <strong>後退 4 步</strong>！</li>
+        <li><strong>⛔ 暫停格（第 3, 12, 24, 30 格 · 紅色浮標）：</strong>下回合需暫停一次。</li>
+        <li><strong>🏆 獲勝條件：</strong>最先抵達第 <strong>35 格（終點獎盃）</strong> 的組別即勝出！</li>
+        <li><strong>🖱️ 3D 視角操控：</strong>可用滑鼠左鍵拖曳旋轉視角、滾輪縮放，或按右上角快速切換視角。</li>
+      </ul>
+      <button id="closeRulesBtn" class="btn-primary">明白了</button>
+    </div>
+  </div>
+
+  <!-- Victory Modal (docked cleanly to the right so the 3D dancing winner is unobstructed!) -->
+  <div id="winModal" class="modal win-modal hidden">
+    <div class="modal-card win-card">
+      <div class="win-portrait-wrap">
+        <div class="win-crown">👑</div>
+        <img id="winnerPortrait" class="win-portrait" src="" alt="優勝者角色" />
+      </div>
+      <h2 class="win-title">🏆 恭喜勝出！</h2>
+      <div id="winnerBanner" class="winner-banner">第 1 組 · 小瑩</div>
+      <div id="finalRankings" class="rankings"></div>
+      <div class="win-actions">
+        <button id="playAgainBtn" class="btn-primary">🔄 再玩一局</button>
+        <button id="backToMenuBtn" class="btn-secondary">🏠 返回主選單</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
