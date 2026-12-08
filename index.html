@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>守護海洋 Go! Go! Go! 3D</title>
-  <script type="module" crossorigin src="./assets-bundle/index-D1DvbDNT.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets-bundle/index-CmKcHioU.css">
+  <script type="module" crossorigin src="./assets-bundle/index-CXkcDeSE.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets-bundle/index-_-Tgk2AD.css">
 </head>
 <body>
   <canvas id="gameCanvas"></canvas>
@@ -28,6 +28,15 @@
       <div class="brand-badge">🌊 3D 海洋保育大富翁</div>
       <h1 class="start-title">守護海洋 Go! Go! Go!</h1>
       <p class="start-subtitle">選擇參加組數，操控你的 3D 專屬角色一起挑戰海洋知識題！</p>
+
+      <!-- Mobile-only: landscape + fullscreen CTA -->
+      <div id="landscapeCta" class="landscape-cta">
+        <button id="landscapeBtn" type="button" class="btn-landscape">
+          <span class="phone-rotate-icon" aria-hidden="true">📱</span>
+          <span id="landscapeBtnLabel">轉橫向並全螢幕</span>
+        </button>
+        <p class="landscape-cta-note">建議將手機橫放遊玩，畫面會顯示得更完整</p>
+      </div>
 
       <div class="group-selector">
         <span class="section-label">1. 選擇參加組數（可按鍵盤 1 - 5）</span>
@@ -158,6 +167,15 @@
         <button id="playAgainBtn" class="btn-primary">🔄 再玩一局</button>
         <button id="backToMenuBtn" class="btn-secondary">🏠 返回主選單</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Non-blocking rotate hint (mobile portrait only) -->
+  <div id="rotateHint" class="rotate-hint hidden" role="status" aria-live="polite">
+    <div class="rotate-hint-card">
+      <span class="rotate-hint-icon" aria-hidden="true">📱</span>
+      <span class="rotate-hint-text">請將手機橫放，體驗更佳！</span>
+      <button id="dismissRotateHint" type="button" class="rotate-hint-close" aria-label="關閉提示">✕</button>
     </div>
   </div>
 
