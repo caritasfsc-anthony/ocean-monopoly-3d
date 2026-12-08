@@ -1,13 +1,23 @@
 # 守護海洋 Go! Go! Go! 3D
 
-學校課堂海洋知識大富翁（3D）。
+明愛粉嶺陳震夏中學／教學分享用嘅 **3D 海洋保育大富翁** 網頁遊戲（Three.js）。
 
-## 遊玩
+## 立即遊玩
 
-- **本機多人**：同一部裝置選組數後開始
-- **課堂線上：主機**：老師大螢幕建立房間，顯示房間碼／QR
-- **課堂線上：手機加入**：學生輸入房間碼或掃 QR，輪到先擲骰／答題
+👉 [https://caritasfsc-anthony.github.io/ocean-monopoly-3d/](https://caritasfsc-anthony.github.io/ocean-monopoly-3d/)
 
-Live: https://caritasfsc-anthony.github.io/ocean-monopoly-3d/
+## 簡介
 
-課堂線上使用 Firebase 專案 `ocean-monopoly-rgb`（Realtime Database, asia-southeast1）。房間規則目前為課堂 MVP 開放讀寫，只適合校內短期使用。
+- 選擇 1–5 組，各自揀 3D 角色
+- 擲骰行棋、答海洋知識題
+- 答對前進、答錯後退；全螢幕同音效可開關
+
+## 注意
+
+- 需要支援 **WebGL** 嘅現代瀏覽器（Chrome / Edge / Safari 建議）
+- 首次載入會下載約數十 MB 嘅 3D 模型，請用穩定網絡
+- 本 repo 只放可遊玩嘅網頁建置（`dist`），方便 GitHub Pages 分享
+
+---
+
+學校公開分享用途。
