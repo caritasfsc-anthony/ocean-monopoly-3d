@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>守護海洋 Go! Go! Go! 3D</title>
-  <script type="module" crossorigin src="./assets-bundle/index-CXkcDeSE.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets-bundle/index-_-Tgk2AD.css">
+  <script type="module" crossorigin src="./assets-bundle/index-D3BumAK0.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets-bundle/index-DiSj9QYY.css">
 </head>
 <body>
   <canvas id="gameCanvas"></canvas>
@@ -38,6 +38,19 @@
         <p class="landscape-cta-note">建議將手機橫放遊玩，畫面會顯示得更完整</p>
       </div>
 
+
+      <!-- Play mode: local / classroom host / phone join -->
+      <div id="modePicker" class="mode-picker">
+        <span class="section-label">遊玩模式</span>
+        <div class="mode-buttons">
+          <button type="button" class="mode-btn active" data-mode="local">本機多人</button>
+          <button type="button" class="mode-btn" data-mode="host">課堂線上：主機</button>
+          <button type="button" class="mode-btn" data-mode="phone">課堂線上：手機加入</button>
+        </div>
+        <p id="modeHint" class="mode-hint">同一部電腦／平板輪流操作，唔使網絡。</p>
+      </div>
+
+      <div id="localSetup" class="local-setup">
       <div class="group-selector">
         <span class="section-label">1. 選擇參加組數（可按鍵盤 1 - 5）</span>
         <div id="groupButtons" class="group-buttons">
@@ -55,8 +68,11 @@
         <div id="rosterGrid" class="roster-grid"></div>
       </div>
 
+      </div><!-- /localSetup -->
+
       <div class="start-actions">
         <button id="startGameBtn" class="btn-primary">🚀 開始 3D 冒險</button>
+        <button id="createRoomBtn" class="btn-primary hidden">📡 建立課堂房間</button>
         <button id="startFullscreenBtn" class="btn-secondary">⛶ 全螢幕模式</button>
       </div>
     </div>
@@ -166,6 +182,88 @@
       <div class="win-actions">
         <button id="playAgainBtn" class="btn-primary">🔄 再玩一局</button>
         <button id="backToMenuBtn" class="btn-secondary">🏠 返回主選單</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Host lobby: room code + QR -->
+  <div id="hostLobbyOverlay" class="overlay hidden">
+    <div class="start-panel host-lobby-panel">
+      <div class="brand-badge">📡 課堂主機</div>
+      <h1 class="start-title">房間已建立</h1>
+      <p class="start-subtitle">請學生用手機掃描 QR 或輸入房間碼加入</p>
+      <div class="host-code-row">
+        <div class="host-code-block">
+          <div class="host-code-label">房間碼</div>
+          <div id="hostRoomCode" class="host-room-code">-----</div>
+          <button type="button" id="copyRoomBtn" class="btn-secondary btn-small">複製房間碼</button>
+        </div>
+        <div class="host-qr-block">
+          <img id="hostQrImage" class="host-qr" alt="加入房間 QR Code" width="220" height="220" />
+          <p class="host-qr-note">掃碼自動以手機模式加入</p>
+        </div>
+      </div>
+      <div class="host-seats">
+        <span class="section-label">組別連線狀況</span>
+        <div id="hostSeatList" class="host-seat-list"></div>
+      </div>
+      <p id="hostLobbyStatus" class="mode-hint">等待學生加入…（未加入嘅組可由主機代為操作）</p>
+      <div class="start-actions">
+        <button id="hostStartBtn" class="btn-primary">🚀 開始遊戲</button>
+        <button id="hostCancelBtn" class="btn-secondary">返回</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phone join / controller (lightweight, no 3D needed) -->
+  <div id="phoneOverlay" class="overlay phone-overlay hidden">
+    <div class="phone-panel">
+      <div class="brand-badge">📱 手機加入</div>
+      <h1 class="phone-title">守護海洋 · 課堂版</h1>
+
+      <div id="phoneJoinStep" class="phone-step">
+        <p class="phone-lead">輸入老師大螢幕上嘅房間碼</p>
+        <input id="phoneRoomInput" class="phone-input" type="text" inputmode="text" autocomplete="off" maxlength="6" placeholder="例如 A3K7P" aria-label="房間碼" />
+        <p id="phoneJoinError" class="phone-error hidden"></p>
+        <button id="phoneJoinBtn" type="button" class="btn-primary">加入房間</button>
+        <button id="phoneBackToModeBtn" type="button" class="btn-secondary">返回模式選擇</button>
+        <div class="landscape-cta phone-landscape">
+          <button id="phoneLandscapeBtn" type="button" class="btn-landscape">
+            <span class="phone-rotate-icon" aria-hidden="true">📱</span>
+            <span>轉橫向並全螢幕</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="phoneSeatStep" class="phone-step hidden">
+        <p class="phone-lead">房間 <strong id="phoneRoomLabel"></strong> · 請選擇你嘅組別</p>
+        <div id="phoneSeatList" class="phone-seat-list"></div>
+        <p id="phoneSeatError" class="phone-error hidden"></p>
+        <button id="phoneSeatBackBtn" type="button" class="btn-secondary">返回</button>
+      </div>
+
+      <div id="phonePlayStep" class="phone-step hidden">
+        <div class="phone-status-bar">
+          <span id="phoneConnDot" class="phone-conn-dot"></span>
+          <span id="phoneConnText">已連線</span>
+          <span id="phoneRoomTag" class="phone-room-tag"></span>
+        </div>
+        <div id="phoneSeatBadge" class="phone-seat-badge">第 1 組</div>
+        <div id="phonePhaseText" class="phone-phase">等待遊戲開始…</div>
+        <div id="phoneTurnText" class="phone-turn"></div>
+        <button id="phoneRollBtn" type="button" class="roll-btn phone-roll hidden" disabled>
+          <span class="roll-icon">🎲</span>
+          <span>擲骰子</span>
+        </button>
+        <div id="phoneQuizBox" class="phone-quiz hidden">
+          <p class="phone-quiz-label">請睇大螢幕題目，然後作答</p>
+          <div class="phone-answer-row">
+            <button id="phoneYesBtn" type="button" class="ans-btn yes">✓ 是 Yes</button>
+            <button id="phoneNoBtn" type="button" class="ans-btn no">✗ 否 No</button>
+          </div>
+        </div>
+        <p id="phoneWaitHint" class="phone-wait">輪到其他組時請睇大螢幕</p>
       </div>
     </div>
   </div>
