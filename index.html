@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>守護海洋 Go! Go! Go! 3D</title>
-  <script type="module" crossorigin src="./assets-bundle/index-IFGL45K9.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets-bundle/index-_-Tgk2AD.css">
+  <script type="module" crossorigin src="./assets-bundle/index-DLHaLtoW.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets-bundle/index-P7QBdJnr.css">
 </head>
 <body>
   <canvas id="gameCanvas"></canvas>
@@ -77,7 +77,7 @@
           <button class="cam-btn" data-cam="follow">🎥 跟隨</button>
           <button class="cam-btn" data-cam="top">⬇️ 俯視</button>
         </div>
-        <button id="muteBtn" class="icon-pill" title="音效開關">🔊</button>
+        <span id="muteSlot" class="icon-pill mute-slot" aria-hidden="true">🔊</span>
         <button id="fullscreenBtn" class="icon-pill" title="全螢幕">⛶</button>
         <button id="homeBtn" class="icon-pill" title="返回主選單">🏠</button>
       </div>
@@ -178,6 +178,9 @@
       <button id="dismissRotateHint" type="button" class="rotate-hint-close" aria-label="關閉提示">✕</button>
     </div>
   </div>
+
+  <!-- Same sound button, lifted out of the HUD so it stays clickable above the question / win modals -->
+  <button id="muteBtn" class="icon-pill mute-float hidden" title="音樂／音效開關">🔊</button>
 
 </body>
 </html>
