@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>守護海洋 Go! Go! Go! 3D</title>
-  <script type="module" crossorigin src="./assets-bundle/index-DLHaLtoW.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets-bundle/index-P7QBdJnr.css">
+  <script type="module" crossorigin src="./assets-bundle/index-BKVUpM5m.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets-bundle/index-dX7W_WN1.css">
 </head>
 <body>
   <canvas id="gameCanvas"></canvas>
@@ -27,7 +27,7 @@
     <div class="start-panel">
       <div class="brand-badge">🌊 3D 海洋保育大富翁</div>
       <h1 class="start-title">守護海洋 Go! Go! Go!</h1>
-      <p class="start-subtitle">選擇參加組數，操控你的 3D 專屬角色一起挑戰海洋知識題！</p>
+      <p class="start-subtitle">揀真人同電腦人數，操控 3D 角色一齊挑戰海洋知識題！</p>
 
       <!-- Mobile-only: landscape + fullscreen CTA -->
       <div id="landscapeCta" class="landscape-cta">
@@ -39,18 +39,31 @@
       </div>
 
       <div class="group-selector">
-        <span class="section-label">1. 選擇參加組數（可按鍵盤 1 - 5）</span>
-        <div id="groupButtons" class="group-buttons">
-          <button class="group-btn" data-groups="1">1 組</button>
-          <button class="group-btn" data-groups="2">2 組</button>
-          <button class="group-btn" data-groups="3">3 組</button>
-          <button class="group-btn active" data-groups="4">4 組</button>
-          <button class="group-btn" data-groups="5">5 組</button>
+        <div class="count-row">
+          <span class="section-label">1. 真人玩家（最少 1 人 · 鍵盤 1–5）</span>
+          <div id="humanButtons" class="group-buttons">
+            <button type="button" class="group-btn" data-human="1">1 人</button>
+            <button type="button" class="group-btn" data-human="2">2 人</button>
+            <button type="button" class="group-btn" data-human="3">3 人</button>
+            <button type="button" class="group-btn active" data-human="4">4 人</button>
+            <button type="button" class="group-btn" data-human="5">5 人</button>
+          </div>
         </div>
+        <div class="count-row">
+          <span class="section-label">電腦角色（選填 · 可 0 個）</span>
+          <div id="cpuButtons" class="group-buttons">
+            <button type="button" class="group-btn active" data-cpu="0">0 個</button>
+            <button type="button" class="group-btn" data-cpu="1">1 個</button>
+            <button type="button" class="group-btn" data-cpu="2">2 個</button>
+            <button type="button" class="group-btn" data-cpu="3">3 個</button>
+            <button type="button" class="group-btn" data-cpu="4">4 個</button>
+          </div>
+        </div>
+        <p id="playerMixSummary" class="player-mix-summary">總共 4 人：4 真人 · 0 電腦（最多 5）</p>
       </div>
 
       <div class="roster-section">
-        <span class="section-label">2. 點選組別，再點選下方角色自選代表（已選角色可互換）</span>
+        <span class="section-label">2. 點選組別，再點選下方角色（前面係真人，後面係電腦；已選可互換）</span>
         <div id="groupSlots" class="group-slots"></div>
         <div id="rosterGrid" class="roster-grid"></div>
       </div>
