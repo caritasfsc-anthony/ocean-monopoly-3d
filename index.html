@@ -3,9 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="./manifest.webmanifest" />
   <title>守護海洋 Go! Go! Go! 3D</title>
   <script type="module" crossorigin src="./assets-bundle/index-BKVUpM5m.js"></script>
   <link rel="stylesheet" crossorigin href="./assets-bundle/index-dX7W_WN1.css">
+  <link rel="stylesheet" href="./assets-bundle/mobile.css">
 </head>
 <body>
   <canvas id="gameCanvas"></canvas>
@@ -33,7 +36,7 @@
       <div id="landscapeCta" class="landscape-cta">
         <button id="landscapeBtn" type="button" class="btn-landscape">
           <span class="phone-rotate-icon" aria-hidden="true">📱</span>
-          <span id="landscapeBtnLabel">轉橫向並全螢幕</span>
+          <span id="landscapeBtnLabel">橫放手機遊玩</span>
         </button>
         <p class="landscape-cta-note">建議將手機橫放遊玩，畫面會顯示得更完整</p>
       </div>
