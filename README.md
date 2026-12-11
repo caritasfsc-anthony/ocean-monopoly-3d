@@ -16,6 +16,7 @@
 
 - 需要支援 **WebGL** 嘅現代瀏覽器（Chrome / Edge / Safari 建議）
 - 首次載入會下載約數十 MB 嘅 3D 模型，請用穩定網絡
+- iPhone 可以按「專注模式」收起角色面板同小地圖，再按一次顯示。想隱藏 Safari 工具列，可用 Safari 嘅「加入主畫面」，選擇以網頁 App 開啟，再由主畫面啟動遊戲。
 - 本 repo 只放可遊玩嘅網頁建置（`dist`），方便 GitHub Pages 分享
 
 ---

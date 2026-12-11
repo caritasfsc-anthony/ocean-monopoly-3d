@@ -1,0 +1,138 @@
+.game-focus .scoreboard,
+.game-focus .minimap-card {
+  display: none;
+}
+
+body.is-mobile #startFullscreenBtn {
+  display: inline-flex;
+}
+
+@media (max-width: 720px), (pointer: coarse) and (max-height: 550px) {
+  body {
+    --hud-left: max(6px, env(safe-area-inset-left));
+    --hud-right: max(6px, env(safe-area-inset-right));
+    --hud-top: max(4px, env(safe-area-inset-top));
+    --hud-bottom: max(6px, env(safe-area-inset-bottom));
+  }
+
+  .hud-top {
+    top: var(--hud-top);
+    left: var(--hud-left);
+    right: var(--hud-right);
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+
+  .hud-logo,
+  .shortcut-hint,
+  .ans-btn small {
+    display: none;
+  }
+
+  .hud-controls {
+    gap: 2px;
+  }
+
+  .hud .cam-group {
+    gap: 1px;
+    padding: 2px;
+  }
+
+  .hud .icon-pill,
+  .mute-float,
+  .hud .cam-btn {
+    min-height: 40px;
+    padding: 0 3px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .scoreboard,
+  .minimap-card {
+    top: calc(var(--hud-top) + 52px);
+  }
+
+  .scoreboard {
+    left: var(--hud-left);
+    width: clamp(100px, 29vw, 122px);
+    max-height: calc(100% - var(--hud-top) - var(--hud-bottom) - 116px);
+    gap: 3px;
+    overflow: auto;
+    pointer-events: auto;
+  }
+
+  .player-card {
+    padding: 3px 4px;
+    border-width: 1px;
+    border-radius: 7px;
+  }
+
+  .player-card.active {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .player-card-head {
+    gap: 2px;
+    margin-bottom: 2px;
+  }
+
+  .player-card-name,
+  .player-card-pos,
+  .p-status {
+    font-size: 10px;
+  }
+
+  .player-card-name { gap: 3px; }
+  .player-card-pos { white-space: nowrap; }
+  .player-card .p-dot { width: 6px; height: 6px; }
+  .player-card .player-kind { margin-left: 0; padding: 0 2px; font-size: 9px; }
+  .player-card .p-bar-track { height: 3px; }
+  .player-card .p-status { margin-top: 1px; }
+
+  .minimap-card {
+    right: var(--hud-right);
+    padding: 3px;
+    border-radius: 8px;
+  }
+
+  .minimap-title {
+    margin-bottom: 2px;
+    font-size: 9px;
+    letter-spacing: normal;
+  }
+
+  #minimapCanvas {
+    width: clamp(64px, 21vw, 94px);
+    height: auto;
+    border-radius: 5px;
+  }
+
+  .hud-bottom { bottom: var(--hud-bottom); }
+  .turn-card { gap: 6px; padding: 4px 6px; border-radius: 12px; }
+  .turn-info { gap: 5px; min-width: 0; }
+  .turn-dot { width: 8px; height: 8px; flex-shrink: 0; }
+  .turn-name { font-size: 12px; white-space: nowrap; }
+  .roll-btn { min-height: 44px; gap: 4px; padding: 4px 8px; font-size: 14px; }
+
+  .overlay,
+  .modal {
+    padding: var(--hud-top) var(--hud-right) var(--hud-bottom) var(--hud-left);
+  }
+
+  .start-panel,
+  .loading-card,
+  .modal-card {
+    max-height: min(100%, calc(100dvh - var(--hud-top) - var(--hud-bottom)));
+    overflow-y: auto;
+  }
+
+  .modal-card { gap: 8px; padding: 10px; }
+  .question-badge { font-size: 12px; padding: 5px 8px; }
+  .answer-buttons { gap: 8px; }
+  .rotate-hint { bottom: calc(var(--hud-bottom) + 60px); }
+}
+
+@media (pointer: coarse) and (max-height: 550px) {
+  #minimapCanvas { width: clamp(56px, 24dvh, 84px); }
+}
