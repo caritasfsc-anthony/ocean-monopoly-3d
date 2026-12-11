@@ -23,6 +23,8 @@ function updateControls() {
     button.setAttribute("aria-pressed", String(active));
     if (id === "startFullscreenBtn") button.textContent = "⛶ " + label;
   }
+  document.getElementById("landscapeBtnLabel").textContent =
+    canFullscreen() && !active ? "轉橫向並全螢幕" : "橫放手機遊玩";
 }
 
 export async function enterFullscreen() {
